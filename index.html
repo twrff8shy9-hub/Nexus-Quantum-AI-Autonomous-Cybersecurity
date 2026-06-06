@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Quantum AI | Autonomous Cybersecurity</title>
+    <link rel="shortcut icon" href="https://mir-s3-cdn-cf.behance.net/project_modules/1400/b7d2ab153162819.632ad55b7db4c.jpg" type="image/x-icon">
+    <!-- Frameworks & UI Plugins -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .h-font { font-family: 'Space Grotesk', sans-serif; }
+
+        /* Neon Branding Colors */
+        :root {
+            --neon-cyan: #00f2ff;
+            --neon-purple: #bc13fe;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-header {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: var(--neon-cyan);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px -15px rgba(0, 242, 255, 0.2);
+        }
+
+        /* Responsive Mobile Menu */
+        #mobile-menu {
+            transition: transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1);
+            transform: translateX(100%);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Animated Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.25;
+            animation: pulse 8s infinite alternate;
+        }
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.2; }
+            to { transform: scale(1.2); opacity: 0.4; }
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-500 selection:text-black">
+
+    <!-- 1. NAVIGATION WITH SVG LOGO -->
+    <nav class="fixed w-full z-[100] glass-header py-4 transition-all duration-300" id="main-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                
+                <!-- BRAND LOGO -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="relative w-12 h-12">
+                        <!-- Custom SVG Logo -->
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_8px_rgba(0,242,255,0.5)]">
+                            <defs>
+                                <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00f2ff;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#bc13fe;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Hexagon Shape -->
+                            <path d="M50 5 L89 27.5 L89 72.5 L50 95 L11 72.5 L11 27.5 Z" fill="none" stroke="url(#logo-grad)" stroke-width="4" />
+                            <!-- Inner Connection Nodes -->
+                            <circle cx="50" cy="50" r="12" fill="url(#logo-grad)" class="animate-pulse" />
+                            <path d="M50 25 L50 38 M50 62 L50 75 M30 40 L40 45 M70 40 L60 45 M30 60 L40 55 M70 60 L60 55" stroke="white" stroke-width="3" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black h-font tracking-tighter leading-none">NEXUS<span class="text-cyan-400">AI</span></span>
+                        <span class="text-[10px] font-bold tracking-[0.3em] text-slate-500 uppercase">Quantum Defense</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-10 text-sm font-bold tracking-widest uppercase">
+                    <a href="https://google.com" class="text-slate-400 hover:text-cyan-400 transition-colors">Core Tech</a>
+                    <a href="https://github.com" class="text-slate-400 hover:text-cyan-400 transition-colors">Documentation</a>
+                    <a href="#features" class="text-slate-400 hover:text-cyan-400 transition-colors">Network</a>
+                    <a href="#pricing" class="text-slate-400 hover:text-cyan-400 transition-colors">Pricing</a>
+                </div>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex items-center space-x-5">
+                    <a href="https://stripe.com" class="bg-white text-black px-8 py-3 rounded-full text-xs font-black hover:bg-cyan-400 transition-all shadow-xl">
+                        LAUNCH CONSOLE
+                    </a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-white text-2xl focus:outline-none">
+                        <i class="fas fa-bars-staggered"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-slate-950 z-[110] flex flex-col p-10 md:hidden">
+            <div class="flex justify-between items-center mb-16">
+                <span class="text-xl font-black h-font tracking-widest">NEXUS NAVIGATION</span>
+                <button id="menu-close" class="text-white text-4xl">&times;</button>
+            </div>
+            <div class="flex flex-col space-y-10 text-3xl font-extrabold h-font">
+                <a href="https://google.com" class="hover:text-cyan-400">Core Tech</a>
+                <a href="https://github.com" class="hover:text-cyan-400">Documentation</a>
+                <a href="#features" class="hover:text-cyan-400">Security Network</a>
+                <a href="#pricing" class="hover:text-cyan-400">Pricing Plans</a>
+                <a href="https://stripe.com" class="bg-cyan-500 text-black text-center py-5 rounded-2xl text-xl mt-10 font-black">GET STARTED</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="orb w-[500px] h-[500px] bg-cyan-500/20 -top-20 -left-20"></div>
+        <div class="orb w-[400px] h-[400px] bg-purple-600/20 bottom-0 -right-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                
+                <div data-aos="fade-right">
+                    <div class="inline-flex items-center space-x-3 px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full mb-8">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+                        </span>
+                        <span class="text-cyan-400 text-[10px] font-black uppercase tracking-[0.2em]">System Status: Optimal</span>
+                    </div>
+
+                    <h1 class="text-5xl sm:text-7xl lg:text-[100px] font-black h-font leading-[0.9] mb-10 tracking-tighter">
+                        NEURAL <br> <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent italic">SHIELDING</span>
+                    </h1>
+                    
+                    <p class="text-slate-400 text-lg sm:text-xl mb-12 max-w-lg leading-relaxed">
+                        Nexus AI deploys quantum-resistant encryption and autonomous threat hunting to protect your data before the breach happens. 
+                    </p>
+
+                    <div class="flex flex-wrap gap-6">
+                        <a href="https://stripe.com" class="px-12 py-5 bg-cyan-500 text-black rounded-2xl font-black text-lg hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all">
+                            Initialize Defense
+                        </a>
+                        <a href="https://github.com" class="px-12 py-5 bg-white/5 border border-white/10 rounded-2xl font-bold text-lg hover:bg-white/10 transition-all flex items-center">
+                            <i class="fab fa-github mr-3 text-xl"></i> View Source
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dashboard Interactive Preview -->
+                <div class="relative group" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="glass-card p-3 rounded-[3rem] shadow-2xl relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" class="rounded-[2.5rem] w-full grayscale group-hover:grayscale-0 transition-all duration-1000" alt="Nexus AI Terminal">
+                    </div>
+                    <!-- Stats Floating Card -->
+                    <div class="absolute -bottom-10 -right-6 lg:-right-10 glass-card p-8 rounded-3xl shadow-2xl animate-bounce">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400">
+                                <i class="fas fa-shield-check text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Global Uptime</p>
+                                <h4 class="text-2xl font-black text-white h-font">99.9999%</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FEATURE BENTO GRID -->
+    <section id="features" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                
+                <div class="md:col-span-8 glass-card p-12 sm:p-20 rounded-[4rem] group overflow-hidden relative" data-aos="fade-up">
+                    <div class="relative z-10">
+                        <h3 class="text-4xl sm:text-5xl font-black h-font mb-8">Quantum Traps</h3>
+                        <p class="text-slate-400 text-xl max-w-md mb-10 leading-relaxed">
+                            Our proprietary "Honey-Quantum" tech creates thousands of decoy servers to trap attackers and analyze their signatures in real-time.
+                        </p>
+                        <button class="text-cyan-400 font-bold flex items-center group">
+                            Technical Whitepaper <i class="fas fa-arrow-right ml-3 group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                    </div>
+                    <!-- Background SVG Graphic for Card -->
+                    <svg class="absolute right-[-10%] bottom-[-10%] w-2/3 opacity-5 group-hover:opacity-10 transition-opacity" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="80" stroke="white" stroke-width="1" fill="none" />
+                        <circle cx="100" cy="100" r="50" stroke="white" stroke-width="1" fill="none" />
+                        <path d="M100 20 L100 180 M20 100 L180 100" stroke="white" stroke-width="1" />
+                    </svg>
+                </div>
+
+                <div class="md:col-span-4 bg-gradient-to-br from-indigo-600 to-cyan-500 p-12 rounded-[4rem] flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl text-white">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-black text-white h-font mb-4 italic leading-tight">Zero-Latency <br> Fabric</h3>
+                        <p class="text-white/80">Nexus Edge nodes are deployed in 120 countries for instant protection.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FOOTER WITH BRANDING -->
+    <footer class="py-24 border-t border-white/5 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <!-- Footer Logo -->
+                        <svg viewBox="0 0 100 100" class="w-10 h-10">
+                            <path d="M50 5 L89 27.5 L89 72.5 L50 95 L11 72.5 L11 27.5 Z" fill="none" stroke="#00f2ff" stroke-width="8" />
+                            <circle cx="50" cy="50" r="15" fill="#bc13fe" />
+                        </svg>
+                        <span class="text-3xl font-black h-font tracking-tighter uppercase leading-none">Nexus<span class="text-cyan-400">AI</span></span>
+                    </div>
+                    <p class="text-slate-500 text-lg max-w-sm mb-10">
+                        The next evolution of enterprise cybersecurity. Powered by Quantum AI.
+                    </p>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-bold mb-8 uppercase text-xs tracking-[0.3em]">Network</h5>
+                    <ul class="space-y-4 text-slate-500">
+                        <li><a href="https://google.com" class="hover:text-cyan-400 transition">Global Status</a></li>
+                        <li><a href="https://github.com" class="hover:text-cyan-400 transition">Developer SDK</a></li>
+                        <li><a href="https://google.com" class="hover:text-cyan-400 transition">Privacy Mesh</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-bold mb-8 uppercase text-xs tracking-[0.3em]">Connect</h5>
+                    <div class="flex space-x-5">
+                        <a href="https://twitter.com" class="text-slate-400 hover:text-cyan-400 text-2xl transition"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://linkedin.com" class="text-slate-400 hover:text-cyan-400 text-2xl transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://discord.com" class="text-slate-400 hover:text-cyan-400 text-2xl transition"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/5 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
+                <p>© 2024 Nexus Quantum Technologies Group. Secured by Nexus AI.</p>
+                <div class="flex space-x-8 mt-6 md:mt-0">
+                    <a href="https://google.com" class="hover:text-white transition">Regulatory Compliance</a>
+                    <a href="https://google.com" class="hover:text-white transition">End-User License</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT: UI LOGIC -->
+    <script>
+        // Init AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // Mobile Menu Script
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        menuToggle.addEventListener('click', () => mobileMenu.classList.add('active'));
+        menuClose.addEventListener('click', () => mobileMenu.classList.remove('active'));
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('active'));
+        });
+
+        // Navbar Styling on Scroll
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('py-2', 'shadow-2xl');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('py-2', 'shadow-2xl');
+                nav.classList.add('py-4');
+            }
+        });
+
+        // Number Counter Logic
+        const counters = document.querySelectorAll('.counter');
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const updateCount = () => {
+                    const current = +counter.innerText.replace(/,/g, '');
+                    const inc = target / 100;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current + inc).toLocaleString();
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Trigger counters when scrolled to Hero
+        let counterTriggered = false;
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 200 && !counterTriggered) {
+                startCounters();
+                counterTriggered = true;
+            }
+        });
+    </script>
+</body>
+</html>
